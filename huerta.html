@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Huerta Inteligente</title>
+    <link rel="stylesheet" href="style.css" />
+    <nav class="navbar">
+<button onclick="location.href='index.html'" id="botoninicio">Inicio</button>
+    </nav>
+</head>
+<link rel="icon" type="image/x-icon"
+    href="https://images.vexels.com/media/users/3/262007/isolated/preview/5ee425cdec2ac30ca15ce3ae59a7cd23-icono-de-hoja-de-planta-de-naturaleza.png"
+    class="favicon">
+
+<body>
+    <div id="app">
+
+        <div id="todo">
+            <h1 class="logo">HUERTA INTELIGENTE | Facu Pestana</h1>
+
+
+  <section class="sensors" id="sensors">
+                <article class="sensor" data-type="temp" tabindex="0">
+                    <div class="sensor-inner">
+                        <div class="sensor-glow"></div>
+                        <h2><u>Temperatura</u></h2>
+                        <p class="value"><span id="tempValue">--</span><sup></sup></p>
+                        
+                    </div>
+                </article>
+                <article class="sensor" data-type="humedad" tabindex="0">
+                    <div class="sensor-inner">
+                        <div class="sensor-glow"></div>
+                        <h2><u>Humedad Ambiental</u></h2>
+                        <p class="value"><span id="humedadValue">--</span><sup></sup></p>
+                        
+                    </div>
+                </article>
+                <article class="sensor" data-type="suelo" tabindex="0">
+                    <div class="sensor-inner">
+                        <div class="sensor-glow"></div>
+                        <h2><u>Humedad del Suelo</u></h2>
+                        <p class="value"><span id="sueloValue">--</span><sup></sup></p>
+                      
+                    </div>
+                </article>
+            </section>
+            <section class="weather-box">
+                <h3 class="weather-title"><u>Clima Exterior</u></h3>    
+
+                <div class="weather-row">
+                    <span class="l">Ciudad:</span>
+                    <span class="weather-value" id="cityName">--</span>
+                </div>
+
+                <div class="weather-row">
+                    <span class="">Temperatura:</span>
+                    <span class="weather-value"><span id="extTemp">--</span> °C</span>
+                </div>
+
+                <div class="weather-row">
+                   
+                    <span class="weather-value" id="extWeather">--</span>
+                    <br><br><br>
+                </div>
+            </section>
+    </div>
+    </main>
+    </div>
+    </div>
+        </div>
+        <main>
+          
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

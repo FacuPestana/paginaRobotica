@@ -1,39 +1,37 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Huerta</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Inicio | Huerta 2025</title>
 </head>
+
 <body>
-<header>
-<h1>HUERTA INTELIGENTE</h1>
-</header>
-<br><br><br><br>
-
-<main>
-<section class="sensor">
-<h2>Temperatura</h2>
-<p id="tempValue">-- °C</p>
-<div id="tempStatus" class="status"></div>
-</section>
-
-
-<section class="sensor">
-<h2>Humedad Ambiental</h2>
-<p id="humedadValue">-- %</p>
-<div id="humedadStatus" class="status"></div>
-</section>
-
-
-<section class="sensor">
-<h2>Humedad del Suelo</h2>
-<p id="sueloValue">-- %</p>
-<div id="sueloStatus" class="status"></div>
-</section>
-</main>
-
-<script type="module" src="script.js"></script>
+    <div id="presentacion">
+        <h1>
+            Hola, <br></h1>
+        <p>
+            Bienvenido a la página de la Huerta Inteligente 2025 desarrollada por <u>Facundo</u> <u>Pestana</u>, aqui encontraras
+            informacion
+            como la temperatura de la huerta, la humedad ambiente y suelo, conectado directamente desde una base de
+            datos, desarrollada<br>
+            en la plataforma de Google de Firebase.</p><br>
+        <h6>*cabe aclarar que la temperatura esta conectada a una API que no es demasiado acertada, aunque esta bastante
+            aproximada, <br> sirve para evaluar el estado de la planta, Gracias...</h6>
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/018/726/894/small/tropical-jungle-monstera-leaves-isolated-on-transparent-background-file-png.png"
+            id="planta"> <br><br>
+        <button onclick="location.href='huerta.html'" id="btnhuerta">
+            Ir a la huerta inteligente
+        </button>
+    </div>
+<footer>
+    <h6 id="grupo">
+        Grupo general conformado por: <br>
+        Benja Reinhardt, Agus Kramer, Juana Datri, Valen Mazzone, Facu Pestana <br>
+    </h6>
+</footer>
 </body>
+
 </html>

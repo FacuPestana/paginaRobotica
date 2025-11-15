@@ -36,7 +36,7 @@ onValue(tempRef, (snapshot) => {
 
     if (temperatura > 30) tempStatus.style.background = "red";
     else if (temperatura < 15) tempStatus.style.background = "lightblue";
-    else tempStatus.style.background = "green";
+    else tempStatus.style.background = "";
 });
 
 
@@ -47,7 +47,7 @@ onValue(humedadRef, (snapshot) => {
 
     if (humedad < 30) humedadStatus.style.background = "orange";
     else if (humedad > 70) humedadStatus.style.background = "blue";
-    else humedadStatus.style.background = "green";
+    else humedadStatus.style.background = "";
 });
 
 
@@ -57,5 +57,56 @@ onValue(sueloRef, (snapshot) => {
 
 
     if (humedadSuelo < 40) sueloStatus.style.background = "brown";
-    else sueloStatus.style.background = "green";
+    else sueloStatus.style.background = "";
+});document.addEventListener("DOMContentLoaded", () => {
+    const cityName = document.getElementById("cityName");
+    const extTemp = document.getElementById("extTemp");
+    const extWeather = document.getElementById("extWeather");
+
+    function fetchWeather() {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=-36.6767&longitude=-64.3699&current_weather=true";
+
+        fetch(url)
+            .then(r => r.json())
+            .then(d => {
+                const temp = d.current_weather.temperature;
+                const code = d.current_weather.weathercode;
+
+                cityName.textContent = "Toay, La Pampa";
+                extTemp.textContent = temp.toFixed(1);
+                extWeather.textContent = decodeWeather(code);
+            })
+            .catch(() => {
+                cityName.textContent = "Error";
+                extTemp.textContent = "--";
+                extWeather.textContent = "No disponible";
+            });
+    }
+
+    function decodeWeather(code) {
+        const states = {
+            0: "Despejado",
+            1: "Mayormente despejado",
+            2: "Parcialmente nublado",
+            3: "Nublado",
+            45: "Neblina",
+            48: "Neblina con escarcha",
+            51: "Llovizna ligera",
+            53: "Llovizna moderada",
+            55: "Llovizna intensa",
+            61: "Lluvia ligera",
+            63: "Lluvia moderada",
+            65: "Lluvia intensa",
+            71: "Nieve ligera",
+            73: "Nieve moderada",
+            75: "Nieve intensa",
+            95: "Tormenta",
+            96: "Tormenta con granizo",
+            99: "Tormenta severa"
+        };
+        return states[code] || "";
+    }
+
+    fetchWeather();
+    setInterval(fetchWeather, 300000);
 });
